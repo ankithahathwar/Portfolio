@@ -1,20 +1,22 @@
-/* ================= YOUR PROJECTS =================
-   Add new projects inside window.PROJECTS.
+/* ================= PORTFOLIO PROJECTS =================
+   Projects are ordered by technical depth, demonstrated
+   results and portfolio relevance.
 
-   Required fields:
-     domain, title, text, tech, links
+   Categories:
+   - Data Engineering & Analytics
+   - AI & Machine Learning
+   - Research
+   - Systems & Security
 
-   Optional fields:
-     status, metric, flow, notes, image
-
-   A new domain automatically creates a filter group.
-   ================================================== */
+   Required: domain, title, text, tech, links
+   Optional: status, metric, flow, notes, image
+   ===================================================== */
 
 window.PROJECTS = [
 
-  // 01. US Healthcare Performance Intelligence
+  // 01. DAV
   {
-    domain: "Data engineering & analytics",
+    domain: "Data Engineering & Analytics",
     title: "US Healthcare Performance Intelligence (DAV)",
     status: "Completed · Documented Power BI project",
 
@@ -60,408 +62,9 @@ window.PROJECTS = [
   },
 
 
-  // 02. TRACE
+  // 02. YOLF
   {
-    domain: "Cybersecurity & systems",
-    title: "TRACE: Threat Reconnaissance & Attack-path Correlation Engine",
-    status: "HackSprint team project",
-
-    text: "An offline-first security analysis engine that combines static source-code analysis, attack-path graphs and AI-assisted vulnerability triage to produce evidence-backed findings and remediation guidance.",
-
-    tech: "Python · Tree-sitter · NetworkX · SQLite · SecureBERT · Laya · CLI · MCP · SARIF",
-
-    flow: [
-      "Source repository",
-      "AST + framework adapters",
-      "Attack-path graph",
-      "Candidate classification and checks",
-      "Evidence-backed report"
-    ],
-
-    notes: [
-      [
-        "Static analysis",
-        "Uses Tree-sitter and framework-aware adapters for Express, FastAPI, Django and Spring to extract code structure, endpoints and relationships into a typed attack-path graph."
-      ],
-      [
-        "Graph-based correlation",
-        "Connects source-code relationships to potential attack paths, with graph traversal and SQLite-backed storage supporting offline-first analysis."
-      ],
-      [
-        "AI-assisted triage",
-        "SecureBERT supports vulnerability classification and Laya assists candidate prioritization and routing; deterministic checks and source evidence support findings rather than relying on model predictions alone."
-      ],
-      [
-        "Developer integration",
-        "Produces file-and-line evidence, remediation guidance and rescans, with CLI, Markdown, SARIF and MCP interfaces. The reviewed prototype was tested on vulnerable fixtures; runtime exploit verification is not claimed."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/VK-Amogh/TRACE"],
-      ["My GitHub", "https://github.com/ankithahathwar/TRACE"]
-    ]
-  },
-
-
-  // 03. UIDAI Data Hackathon
-  {
-    domain: "Data engineering & analytics",
-    title: "UIDAI Data Hackathon 2026",
-
-    text: "A data integration and exploratory analytics pipeline that reconciles fragmented Aadhaar enrolment, demographic and biometric datasets to identify geographic and temporal demand patterns.",
-
-    tech: "Python · Pandas · NumPy · Regex · BigQuery · Fuzzy matching · Matplotlib",
-
-    flow: [
-      "Raw UIDAI datasets",
-      "Geographic normalization",
-      "Data integration",
-      "Exploratory analysis",
-      "Demand indicators"
-    ],
-
-    metric: ["50+", "state-name variants standardized"],
-
-    notes: [
-      [
-        "Data engineering",
-        "Standardized 50+ state-name variants and addressed hundreds of district-level naming anomalies using regex, fuzzy matching and diagnostic profiling."
-      ],
-      [
-        "Integration",
-        "Consolidated datasets using State–District–Pincode identifiers to support consistent geographic comparisons."
-      ],
-      [
-        "Analytics",
-        "Explored temporal and regional trends, Pareto concentration, correlations and indicators of saturation or displacement."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/UIDAI-Data-Hackathon-2026"],
-      ["Report", "https://drive.google.com/file/d/1Qf1irw_66KI1htPbQUZKp0CA84fagD9I/view?usp=sharing"]
-    ]
-  },
-
-
-  // 04. Air Quality Index
-  {
-    domain: "Data engineering & analytics",
-    title: "Air Quality Analysis & Risk Assessment",
-
-    text: "An environmental data science project analyzing pollution patterns across Indian cities, using missing-data treatment, dimensionality reduction and exploratory risk scoring.",
-
-    tech: "Python · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · PCA",
-
-    flow: [
-      "Air quality observations",
-      "Interpolation and imputation",
-      "Exploratory analysis",
-      "PCA and pollution profiling",
-      "Composite risk index"
-    ],
-
-    metric: ["110+", "Indian cities analyzed (project report)"],
-
-    notes: [
-      [
-        "Data quality",
-        "Uses linear interpolation and mean imputation to handle missing observations in sensor time series."
-      ],
-      [
-        "Multivariate analysis",
-        "Explores correlations among 12 pollutants and uses PCA to characterize different pollution profiles."
-      ],
-      [
-        "Risk assessment",
-        "Develops an exploratory composite risk index combining pollutant exposure indicators; it is not a clinically validated health-risk model."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/Air_Quality_Index"],
-      ["Report", "https://drive.google.com/file/d/12mOAvwoEtR1SeBpJ9cK3xSnfQ2ImTTje/view"]
-    ]
-  },
-
-
-  // 05. DataQuest Apex
-  {
-    domain: "Data engineering & analytics",
-    title: "DataQuest Apex: NexaCart E-Commerce Analytics",
-
-    text: "An e-commerce operational analytics workflow that integrates transactional data to investigate revenue, seller reliability, logistics bottlenecks and customer satisfaction.",
-
-    tech: "Python · Pandas · OpenPyXL · Matplotlib · Seaborn · Jupyter",
-
-    flow: [
-      "Nine Excel sheets",
-      "Data profiling and cleaning",
-      "Geographic aggregation",
-      "Multi-table integration",
-      "Operational and customer analytics"
-    ],
-
-    metric: ["113,314", "rows in integrated master table"],
-
-    notes: [
-      [
-        "Data integration",
-        "Audits nine worksheets, cleans dates and product fields, standardizes strings and integrates orders, items, customers, sellers, products, categories and reviews. The notebook reports 113,314 rows and 31 columns in the resulting master table."
-      ],
-      [
-        "Geographic processing",
-        "Aggregates 1,000,163 geolocation records into 19,015 ZIP-prefix groups as a separate preprocessing step."
-      ],
-      [
-        "Business analytics",
-        "Engineers actual and estimated delivery duration, delay and order-item value; analyzes revenue trends, seller performance, review scores and regional demand. Master-table metrics are row-level, not necessarily unique-order metrics."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/dataquest_apex"]
-    ]
-  },
-
-
-  // 06. AgriShield
-  {
-    domain: "Blockchain & applied ML",
-    title: "AgriShield: Blockchain-Based Parametric Crop Insurance",
-    status: "Local prototype",
-
-    text: "A parametric insurance prototype combining weather-data pipelines, rainfall-risk estimation and smart contracts to determine crop-insurance claim eligibility against predefined rainfall thresholds.",
-
-    tech: "Solidity · Chainlink CRE · Open-Meteo · TypeScript · Foundry · Anvil · Python · Scikit-learn · FastAPI · Next.js · Ethers.js",
-
-    flow: [
-      "Policy parameters",
-      "Open-Meteo observations",
-      "CRE validation and report",
-      "Solidity eligibility check",
-      "Claim and payout"
-    ],
-
-    metric: ["44", "tests passed in recorded runs"],
-
-    notes: [
-      [
-        "Oracle and data pipeline",
-        "Integrates Open-Meteo weather observations with Chainlink CRE and authenticated report forwarding to Solidity contracts."
-      ],
-      [
-        "Temporal validation",
-        "Handles hourly and daily granularity, UTC alignment, exact policy-window slicing and consecutive-hour validation before reporting."
-      ],
-      [
-        "Risk modelling",
-        "Random Forest and Logistic Regression support rainfall-risk estimation through FastAPI. Claim eligibility is determined separately by observed rainfall and policy thresholds."
-      ],
-      [
-        "End-to-end testing",
-        "Validated policy enrollment, oracle reporting, payout and claim handling locally on Anvil, including duplicate-claim rejection. Recorded runs passed 9 workflow tests and 35 Foundry tests."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/anu-082006/rainfall-crop-insurance"]
-    ]
-  },
-
-
-  // 07. AI Concierge
-  {
-    domain: "AI & intelligent systems",
-    title: "AI Concierge and E-Commerce RAG Engine",
-    status: "In progress",
-
-    text: "A retrieval-augmented e-commerce assistant over a 160-product catalogue, with query routing to control retrieval and automated evaluation of generated answers.",
-
-    tech: "Python · FastAPI · Llama 3.1 · Gemini embeddings · PostgreSQL/pgvector · Docker · LLM-as-a-judge",
-
-    flow: [
-      "Customer query",
-      "Context-aware routing",
-      "Vector retrieval",
-      "Llama generation",
-      "Response evaluation"
-    ],
-
-    metric: ["95.45%", "reported accuracy across 22 scenarios"],
-
-    notes: [
-      [
-        "Retrieval architecture",
-        "Embedded catalogue content for semantic retrieval using pgvector and used a routing layer (Context Safety Net) to reduce semantic drift."
-      ],
-      [
-        "Evaluation",
-        "Built an automated LLM-as-a-judge evaluation workflow informed by RAGAS principles; reported 95.45% accuracy across 22 test scenarios. This is a scenario-level evaluation, not general-purpose model accuracy."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/Agents_For_E-Business"],
-      ["Demo", "https://agents-for-e-business.vercel.app?_vercel_share=Px06XqBZJP3voyAorKNH6IA00c5BJ8g8"]
-    ]
-  },
-
-
-  // 08. PDF Indexer
-  {
-    domain: "AI & intelligent systems",
-    title: "PDF Indexer: Hierarchical Document Structure Extraction",
-
-    text: "A document intelligence pipeline that converts PDF text into a structured, hierarchical JSON index with section titles, page ranges and node identifiers.",
-
-    tech: "Python · PyPDF2 · LiteLLM · Regular expressions · JSON · LLM-based verification",
-
-    flow: [
-      "PDF text extraction",
-      "Table of contents detection",
-      "LLM structure extraction",
-      "Page-level verification",
-      "Hierarchical JSON index"
-    ],
-
-    notes: [
-      [
-        "Adaptive document parsing",
-        "Handles documents with a table of contents with page numbers, without page numbers, or with no table of contents. Uses physical page tags when inferring section locations."
-      ],
-      [
-        "Structure and verification",
-        "Extracts section codes and page references, checks titles against assigned page text using an LLM, assigns page ranges and builds a nested tree with unique node IDs."
-      ],
-      [
-        "Reliability and scope",
-        "Includes JSON parsing and retry handling for rate limits. The current implementation extracts embedded PDF text; scanned-image OCR is not implemented."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/pdf_indexer"]
-    ]
-  },
-
-
-  // 09. Shooting Error Analysis
-  {
-    domain: "Computer vision & applied ML",
-    title: "Shooting Error Analysis Using Deep Learning",
-
-    text: "A custom YOLOv8 computer vision project exploring recognition of four labeled error categories in sporting-shooting images, with dataset preparation, model training and comparative evaluation.",
-
-    tech: "Python · YOLOv8 · Ultralytics · PyTorch · Intel Extension for PyTorch · Intel Arc XPU · Roboflow",
-
-    flow: [
-      "Labeled image dataset",
-      "Cleaning and augmentation",
-      "YOLOv8 training",
-      "Fine-tuning and comparison",
-      "Validation and confusion matrices"
-    ],
-
-    notes: [
-      [
-        "Model development",
-        "Includes custom YOLOv8n training, four labeled categories, data preparation, raw and comparative baseline training scripts, and checkpoint-based fine-tuning."
-      ],
-      [
-        "GPU engineering",
-        "Adapts the training workflow to Intel Arc XPU with PyTorch and Intel Extension for PyTorch, addressing CUDA-specific assumptions and training stability."
-      ],
-      [
-        "Evaluation",
-        "Includes validation and test scripts, confusion-matrix generation and two saved model checkpoints. No numerical accuracy is claimed without a verified evaluation report."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/Shooting_Error_Analysis"]
-    ]
-  },
-
-
-  // 10. Shot Placement Detection
-  {
-    domain: "Computer vision & applied ML",
-    title: "Shot Placement Detection System",
-
-    text: "A hybrid YOLOv8 and classical computer vision system that detects marks on 10 m air-pistol sporting targets and maps their image positions to real-world millimetre coordinates.",
-
-    tech: "Python · YOLOv8 · OpenCV · Roboflow · NumPy",
-
-    flow: [
-      "Target image",
-      "YOLOv8 detection",
-      "OpenCV target contours",
-      "360-ray radial calibration",
-      "Millimetre coordinates"
-    ],
-
-    metric: ["95.1%", "mAP@50 (94.1% precision)"],
-
-    notes: [
-      [
-        "Detection pipeline",
-        "Combines YOLOv8 object detection with OpenCV target localization and calibration to extract mark locations relative to the target centre."
-      ],
-      [
-        "Geometric calibration",
-        "Uses 360-ray radial profile scanning with median filtering for robust target-boundary estimation and conversion of pixel offsets to physical millimetres."
-      ],
-      [
-        "Evaluation",
-        "Reported 95.1% mAP@50 and 94.1% precision on ScattDB target-image evaluation. These metrics describe detection performance, not coordinate measurement error."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/shot-placement-detection"]
-    ]
-  },
-
-
-  // 11. Autonomous Trajectory
-  {
-    domain: "Computer vision & applied ML",
-    title: "Autonomous Trajectory and Safety Controller",
-    status: "Team project",
-
-    text: "A team project investigating vehicle-path forecasting and statistical safety zones using vehicle tracking and map data.",
-
-    tech: "Python · Machine learning · Data processing · Statistical modelling",
-
-    flow: [
-      "Vehicle tracking + map data",
-      "Data cleaning",
-      "Hybrid forecasting model",
-      "Dynamic safety zones"
-    ],
-
-    notes: [
-      [
-        "Data pipeline and forecasting",
-        "Processes vehicle tracking and map data to support a hybrid machine learning model for vehicle-path forecasting."
-      ],
-      [
-        "Safety framework",
-        "Uses statistical modelling to generate dynamic safety zones around predicted trajectories."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ShravyaRHegde/Trajectory"]
-    ]
-  },
-
-
-  // 12. YOLF - Released Python Package
-  {
-    domain: "AI research",
+    domain: "Research",
     title: "YOLF: You Only Look Focused",
     status: "Released · v1.0.1 · Research software",
 
@@ -519,9 +122,374 @@ window.PROJECTS = [
   },
 
 
-  // 13. SRAC
+  // 03. TRACE
   {
-    domain: "AI research",
+    domain: "Systems & Security",
+    title: "TRACE: Threat Reconnaissance & Attack-path Correlation Engine",
+    status: "HackSprint team project",
+
+    text: "An offline-first security analysis engine that combines static source-code analysis, attack-path graphs and AI-assisted vulnerability triage to produce evidence-backed findings and remediation guidance.",
+
+    tech: "Python · Tree-sitter · NetworkX · SQLite · SecureBERT · Laya · CLI · MCP · SARIF",
+
+    flow: [
+      "Source repository",
+      "AST + framework adapters",
+      "Attack-path graph",
+      "Candidate classification and checks",
+      "Evidence-backed report"
+    ],
+
+    notes: [
+      [
+        "Static analysis",
+        "Uses Tree-sitter and framework-aware adapters for Express, FastAPI, Django and Spring to extract code structure, endpoints and relationships into a typed attack-path graph."
+      ],
+      [
+        "Graph-based correlation",
+        "Connects source-code relationships to potential attack paths, with graph traversal and SQLite-backed storage supporting offline-first analysis."
+      ],
+      [
+        "AI-assisted triage",
+        "SecureBERT supports vulnerability classification and Laya assists candidate prioritization and routing; deterministic checks and source evidence support findings rather than relying on model predictions alone."
+      ],
+      [
+        "Developer integration",
+        "Produces file-and-line evidence, remediation guidance and rescans, with CLI, Markdown, SARIF and MCP interfaces. The reviewed prototype was tested on vulnerable fixtures; runtime exploit verification is not claimed."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/VK-Amogh/TRACE"]
+    ]
+  },
+
+
+  // 04. Saral AI
+  {
+    domain: "AI & Machine Learning",
+    title: "Saral AI: Agentic Task Automation Platform",
+    status: "In development",
+
+    text: "An agentic AI platform that translates natural-language requests into multi-step digital workflows, combining intelligent service discovery, autonomous browser interaction, secure user input and verified task execution.",
+
+    tech: "Python · FastAPI · Flutter · Playwright · LLM Tool Calling · WebSockets · Supabase · PostgreSQL",
+
+    flow: [
+      "Natural-language request",
+      "Intent interpretation",
+      "Service discovery",
+      "Agentic browser execution",
+      "Human-in-the-loop verification",
+      "Verified task completion"
+    ],
+
+    notes: [
+      [
+        "Agentic AI",
+        "Uses LLM-driven reasoning, tool calling and dynamic browser interaction to execute multi-step workflows across digital services."
+      ],
+      [
+        "System architecture",
+        "Integrates a mobile application, asynchronous backend services and an isolated browser execution environment with real-time task communication."
+      ],
+      [
+        "Security and privacy",
+        "Incorporates secure input handling, session isolation, domain restrictions and human-in-the-loop authorization for sensitive operations."
+      ],
+      [
+        "Reliability",
+        "Supports stateful task execution, bounded retries, error recovery, resumable workflows and independent output verification."
+      ]
+    ],
+
+    links: []
+  },
+
+
+  // 05. AgriShield
+  {
+    domain: "Systems & Security",
+    title: "AgriShield: Blockchain-Based Parametric Crop Insurance",
+    status: "Local prototype",
+
+    text: "A parametric insurance prototype combining weather-data pipelines, rainfall-risk estimation and smart contracts to determine crop-insurance claim eligibility against predefined rainfall thresholds.",
+
+    tech: "Solidity · Chainlink CRE · Open-Meteo · TypeScript · Foundry · Anvil · Python · Scikit-learn · FastAPI · Next.js · Ethers.js",
+
+    flow: [
+      "Policy parameters",
+      "Open-Meteo observations",
+      "CRE validation and report",
+      "Solidity eligibility check",
+      "Claim and payout"
+    ],
+
+    metric: ["44", "tests passed in recorded runs"],
+
+    notes: [
+      [
+        "Oracle and data pipeline",
+        "Integrates Open-Meteo weather observations with Chainlink CRE and authenticated report forwarding to Solidity contracts."
+      ],
+      [
+        "Temporal validation",
+        "Handles hourly and daily granularity, UTC alignment, exact policy-window slicing and consecutive-hour validation before reporting."
+      ],
+      [
+        "Risk modelling",
+        "Random Forest and Logistic Regression support rainfall-risk estimation through FastAPI. Claim eligibility is determined separately by observed rainfall and policy thresholds."
+      ],
+      [
+        "End-to-end testing",
+        "Validated policy enrollment, oracle reporting, payout and claim handling locally on Anvil, including duplicate-claim rejection. Recorded runs passed 9 workflow tests and 35 Foundry tests."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/anu-082006/rainfall-crop-insurance"]
+    ]
+  },
+
+
+  // 06. UIDAI Data Hackathon
+  {
+    domain: "Data Engineering & Analytics",
+    title: "UIDAI Data Hackathon 2026",
+
+    text: "A data integration and exploratory analytics pipeline that reconciles fragmented Aadhaar enrolment, demographic and biometric datasets to identify geographic and temporal demand patterns.",
+
+    tech: "Python · Pandas · NumPy · Regex · BigQuery · Fuzzy matching · Matplotlib",
+
+    flow: [
+      "Raw UIDAI datasets",
+      "Geographic normalization",
+      "Data integration",
+      "Exploratory analysis",
+      "Demand indicators"
+    ],
+
+    metric: ["50+", "state-name variants standardized"],
+
+    notes: [
+      [
+        "Data engineering",
+        "Standardized 50+ state-name variants and addressed hundreds of district-level naming anomalies using regex, fuzzy matching and diagnostic profiling."
+      ],
+      [
+        "Integration",
+        "Consolidated datasets using State–District–Pincode identifiers to support consistent geographic comparisons."
+      ],
+      [
+        "Analytics",
+        "Explored temporal and regional trends, Pareto concentration, correlations and indicators of saturation or displacement."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/UIDAI-Data-Hackathon-2026"],
+      ["Report", "https://drive.google.com/file/d/1Qf1irw_66KI1htPbQUZKp0CA84fagD9I/view?usp=sharing"]
+    ]
+  },
+
+
+  // 07. DataQuest Apex
+  {
+    domain: "Data Engineering & Analytics",
+    title: "DataQuest Apex: NexaCart E-Commerce Analytics",
+
+    text: "An e-commerce operational analytics workflow that integrates transactional data to investigate revenue, seller reliability, logistics bottlenecks and customer satisfaction.",
+
+    tech: "Python · Pandas · OpenPyXL · Matplotlib · Seaborn · Jupyter",
+
+    flow: [
+      "Nine Excel sheets",
+      "Data profiling and cleaning",
+      "Geographic aggregation",
+      "Multi-table integration",
+      "Operational and customer analytics"
+    ],
+
+    metric: ["113,314", "rows in integrated master table"],
+
+    notes: [
+      [
+        "Data integration",
+        "Audits nine worksheets, cleans dates and product fields, standardizes strings and integrates orders, items, customers, sellers, products, categories and reviews. The notebook reports 113,314 rows and 31 columns in the resulting master table."
+      ],
+      [
+        "Geographic processing",
+        "Aggregates 1,000,163 geolocation records into 19,015 ZIP-prefix groups as a separate preprocessing step."
+      ],
+      [
+        "Business analytics",
+        "Engineers actual and estimated delivery duration, delay and order-item value; analyzes revenue trends, seller performance, review scores and regional demand. Master-table metrics are row-level, not necessarily unique-order metrics."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/dataquest_apex"]
+    ]
+  },
+
+
+  // 08. AI Concierge
+  {
+    domain: "AI & Machine Learning",
+    title: "AI Concierge and E-Commerce RAG Engine",
+    status: "In progress",
+
+    text: "A retrieval-augmented e-commerce assistant over a 160-product catalogue, with query routing to control retrieval and automated evaluation of generated answers.",
+
+    tech: "Python · FastAPI · Llama 3.1 · Gemini embeddings · PostgreSQL/pgvector · Docker · LLM-as-a-judge",
+
+    flow: [
+      "Customer query",
+      "Context-aware routing",
+      "Vector retrieval",
+      "Llama generation",
+      "Response evaluation"
+    ],
+
+    metric: ["95.45%", "reported accuracy across 22 scenarios"],
+
+    notes: [
+      [
+        "Retrieval architecture",
+        "Embedded catalogue content for semantic retrieval using pgvector and used a routing layer (Context Safety Net) to reduce semantic drift."
+      ],
+      [
+        "Evaluation",
+        "Built an automated LLM-as-a-judge evaluation workflow informed by RAGAS principles; reported 95.45% accuracy across 22 test scenarios. This is a scenario-level evaluation, not general-purpose model accuracy."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/Agents_For_E-Business"],
+      ["Demo", "https://agents-for-e-business.vercel.app?_vercel_share=Px06XqBZJP3voyAorKNH6IA00c5BJ8g8"]
+    ]
+  },
+
+
+  // 09. Shot Placement Detection
+  {
+    domain: "AI & Machine Learning",
+    title: "Shot Placement Detection System",
+
+    text: "A hybrid YOLOv8 and classical computer vision system that detects marks on 10 m air-pistol sporting targets and maps their image positions to real-world millimetre coordinates.",
+
+    tech: "Python · YOLOv8 · OpenCV · Roboflow · NumPy",
+
+    flow: [
+      "Target image",
+      "YOLOv8 detection",
+      "OpenCV target contours",
+      "360-ray radial calibration",
+      "Millimetre coordinates"
+    ],
+
+    metric: ["95.1%", "mAP@50 (94.1% precision)"],
+
+    notes: [
+      [
+        "Detection pipeline",
+        "Combines YOLOv8 object detection with OpenCV target localization and calibration to extract mark locations relative to the target centre."
+      ],
+      [
+        "Geometric calibration",
+        "Uses 360-ray radial profile scanning with median filtering for robust target-boundary estimation and conversion of pixel offsets to physical millimetres."
+      ],
+      [
+        "Evaluation",
+        "Reported 95.1% mAP@50 and 94.1% precision on ScattDB target-image evaluation. These metrics describe detection performance, not coordinate measurement error."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/shot-placement-detection"]
+    ]
+  },
+
+
+  // 10. Shooting Error Analysis
+  {
+    domain: "AI & Machine Learning",
+    title: "Shooting Error Analysis Using Deep Learning",
+
+    text: "A custom YOLOv8 computer vision project exploring recognition of four labeled error categories in sporting-shooting images, with dataset preparation, model training and comparative evaluation.",
+
+    tech: "Python · YOLOv8 · Ultralytics · PyTorch · Intel Extension for PyTorch · Intel Arc XPU · Roboflow",
+
+    flow: [
+      "Labeled image dataset",
+      "Cleaning and augmentation",
+      "YOLOv8 training",
+      "Fine-tuning and comparison",
+      "Validation and confusion matrices"
+    ],
+
+    notes: [
+      [
+        "Model development",
+        "Includes custom YOLOv8n training, four labeled categories, data preparation, raw and comparative baseline training scripts, and checkpoint-based fine-tuning."
+      ],
+      [
+        "GPU engineering",
+        "Adapts the training workflow to Intel Arc XPU with PyTorch and Intel Extension for PyTorch, addressing CUDA-specific assumptions and training stability."
+      ],
+      [
+        "Evaluation",
+        "Includes validation and test scripts, confusion-matrix generation and two saved model checkpoints. No numerical accuracy is claimed without a verified evaluation report."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/Shooting_Error_Analysis"]
+    ]
+  },
+
+
+  // 11. PDF Indexer
+  {
+    domain: "AI & Machine Learning",
+    title: "PDF Indexer: Hierarchical Document Structure Extraction",
+
+    text: "A document intelligence pipeline that converts PDF text into a structured, hierarchical JSON index with section titles, page ranges and node identifiers.",
+
+    tech: "Python · PyPDF2 · LiteLLM · Regular expressions · JSON · LLM-based verification",
+
+    flow: [
+      "PDF text extraction",
+      "Table of contents detection",
+      "LLM structure extraction",
+      "Page-level verification",
+      "Hierarchical JSON index"
+    ],
+
+    notes: [
+      [
+        "Adaptive document parsing",
+        "Handles documents with a table of contents with page numbers, without page numbers, or with no table of contents. Uses physical page tags when inferring section locations."
+      ],
+      [
+        "Structure and verification",
+        "Extracts section codes and page references, checks titles against assigned page text using an LLM, assigns page ranges and builds a nested tree with unique node IDs."
+      ],
+      [
+        "Reliability and scope",
+        "Includes JSON parsing and retry handling for rate limits. The current implementation extracts embedded PDF text; scanned-image OCR is not implemented."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/pdf_indexer"]
+    ]
+  },
+
+
+  // 12. SRAC
+  {
+    domain: "Research",
     title: "SRAC: Semantic Representation-Aware Calibration",
     status: "Ongoing research",
 
@@ -552,9 +520,9 @@ window.PROJECTS = [
   },
 
 
-  // 14. Olist Customer Satisfaction
+  // 13. Olist Customer Satisfaction
   {
-    domain: "Machine learning & forecasting",
+    domain: "AI & Machine Learning",
     title: "Investigating the Drivers of Customer Satisfaction on the Olist Platform using Predictive Modeling",
     status: "Academic ML project",
 
@@ -587,138 +555,114 @@ window.PROJECTS = [
   },
 
 
-  // 15. AcadPortal
+  // 14. Air Quality Index
   {
-    domain: "Software engineering",
-    title: "AcadPortal: Academic Resource Organizer",
-    status: "Academic team project",
+    domain: "Data Engineering & Analytics",
+    title: "Air Quality Analysis & Risk Assessment",
 
-    text: "A full-stack academic resource sharing application with teacher verification, role-based access and a searchable library of approved materials.",
+    text: "An environmental data science project analyzing pollution patterns across Indian cities, using missing-data treatment, dimensionality reduction and exploratory risk scoring.",
 
-    tech: "MongoDB · Express.js · React · Node.js · JWT · Docker",
+    tech: "Python · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · PCA",
 
     flow: [
-      "Student upload",
-      "Metadata and role checks",
-      "Teacher verification",
-      "Approved resource library"
+      "Air quality observations",
+      "Interpolation and imputation",
+      "Exploratory analysis",
+      "PCA and pollution profiling",
+      "Composite risk index"
     ],
+
+    metric: ["110+", "Indian cities analyzed (project report)"],
 
     notes: [
       [
-        "Resource lifecycle",
-        "Students submit resources with metadata; teachers verify submissions before they appear in the shared library."
+        "Data quality",
+        "Uses linear interpolation and mean imputation to handle missing observations in sensor time series."
       ],
       [
-        "Backend design",
-        "Role-based JWT authentication and MongoDB TTL indexing support authorization and automated expiry of unverified uploads after seven days."
+        "Multivariate analysis",
+        "Explores correlations among 12 pollutants and uses PCA to characterize different pollution profiles."
       ],
       [
-        "Software engineering",
-        "Uses a MERN application architecture, Docker tooling and an Agile/Scrum team development process."
+        "Risk assessment",
+        "Develops an exploratory composite risk index combining pollutant exposure indicators; it is not a clinically validated health-risk model."
       ]
     ],
 
     links: [
-      ["GitHub", "https://github.com/ankithahathwar/Agile_AcademicCollaborator"],
-      ["Demo", "https://agile-academic-collaborator.vercel.app"]
+      ["GitHub", "https://github.com/ankithahathwar/Air_Quality_Index"],
+      ["Report", "https://drive.google.com/file/d/12mOAvwoEtR1SeBpJ9cK3xSnfQ2ImTTje/view"]
     ]
   },
 
 
-  // 16. QR Decomposition
+  // 15. Autonomous Trajectory
   {
-    domain: "Academic studies",
-    title: "QR Decomposition for Robot Localization",
-    status: "Academic case study",
+    domain: "AI & Machine Learning",
+    title: "Autonomous Trajectory and Safety Controller",
+    status: "Team project",
 
-    text: "A numerical computing case study applying QR decomposition and least-squares estimation to an overdetermined sensor-fusion localization problem.",
+    text: "A team project investigating vehicle-path forecasting and statistical safety zones using vehicle tracking and map data.",
 
-    tech: "Linear algebra · QR decomposition · Least squares · Python / Octave",
+    tech: "Python · Machine learning · Data processing · Statistical modelling",
 
     flow: [
-      "Sensor observations",
-      "QR factorization",
-      "Least-squares solve",
-      "Position estimate"
+      "Vehicle tracking + map data",
+      "Data cleaning",
+      "Hybrid forecasting model",
+      "Dynamic safety zones"
     ],
 
     notes: [
       [
-        "Method",
-        "Used a 6×3 observation matrix and QR factorization to formulate and solve a least-squares localization example."
+        "Data pipeline and forecasting",
+        "Processes vehicle tracking and map data to support a hybrid machine learning model for vehicle-path forecasting."
       ],
       [
-        "Analysis",
-        "Explored residual error and the role of numerical methods in combining sensor observations; the example is not a deployed robot system."
+        "Safety framework",
+        "Uses statistical modelling to generate dynamic safety zones around predicted trajectories."
       ]
     ],
 
-    links: []
-  },
-
-
-  // 17. Data Structures
-  {
-    domain: "Academic studies",
-    title: "Data Structures: Three Application Case Studies",
-    status: "Academic case study",
-
-    text: "An academic implementation study applying binary search trees, stacks and hash tables to practical software problems.",
-
-    tech: "C · BST · Stacks · Hash tables · Complexity analysis",
-
-    flow: [
-      "Application problem",
-      "Data structure selection",
-      "Core operations",
-      "Complexity analysis"
-    ],
-
-    notes: [
-      [
-        "Implementations",
-        "Book-store management using a BST, browser navigation using stacks, and student attendance tracking using a hash table."
-      ],
-      [
-        "Analysis",
-        "Compared operations, time complexity and collision-resolution techniques including linear probing, quadratic probing and double hashing."
-      ]
-    ],
-
-    links: []
-  },
-
-
-  // 18. UPI Payments Architecture
-  {
-    domain: "Academic studies",
-    title: "UPI Real-Time Payments Stack",
-    status: "Academic architecture study",
-
-    text: "A FinTech systems study examining the architecture and transaction lifecycle of India's Unified Payments Interface.",
-
-    tech: "FinTech · Payment architecture · Sequence diagrams · Systems analysis",
-
-    flow: [
-      "Payment initiation",
-      "Transaction routing",
-      "Bank processing",
-      "Success or failure response"
-    ],
-
-    notes: [
-      [
-        "System analysis",
-        "Studied payment participants, transaction flow, success and failure paths, architecture and the evolution of UPI."
-      ],
-      [
-        "Market analysis",
-        "Examined payment use cases and compared UPI with card-based payment systems. This is an architecture study, not a payment platform implementation."
-      ]
-    ],
-
-    links: []
+    links: [
+      ["GitHub", "https://github.com/ShravyaRHegde/Trajectory"]
+    ]
   }
 
 ];
+
+// ================= PROJECT DISPLAY ORDER =================
+
+// Interchange selected project positions
+function swapProjects(titleA, titleB) {
+  const a = window.PROJECTS.findIndex(
+    p => p.title === titleA
+  );
+
+  const b = window.PROJECTS.findIndex(
+    p => p.title === titleB
+  );
+
+  if (a !== -1 && b !== -1) {
+    [window.PROJECTS[a], window.PROJECTS[b]] =
+      [window.PROJECTS[b], window.PROJECTS[a]];
+  }
+}
+
+// Air Quality before DataQuest
+swapProjects(
+  "DataQuest Apex: NexaCart E-Commerce Analytics",
+  "Air Quality Analysis & Risk Assessment"
+);
+
+// AgriShield before TRACE
+swapProjects(
+  "TRACE: Threat Reconnaissance & Attack-path Correlation Engine",
+  "AgriShield: Blockchain-Based Parametric Crop Insurance"
+);
+
+// PDF Indexer before Shooting Error Analysis
+swapProjects(
+  "Shooting Error Analysis Using Deep Learning",
+  "PDF Indexer: Hierarchical Document Structure Extraction"
+);
