@@ -14,57 +14,9 @@
 
 window.PROJECTS = [
 
-  // 01. DAV
+  // 01. YOLF
   {
-    domain: "Data Engineering & Analytics",
-    title: "US Healthcare Performance Intelligence (DAV)",
-    status: "Completed · Documented Power BI project",
-
-    text: "A multi-source healthcare analytics and business intelligence project integrating CMS hospital performance and US Census demographics in Power BI. Includes version-controlled semantic model definitions, Power Query transformations, DAX measures and six analytical report pages.",
-
-    tech: "Power BI · Power Query M · DAX · TMDL · PBIP · Data modelling · CMS · US Census ACS",
-
-    flow: [
-      "CMS + Census CSV inputs",
-      "Power Query cleaning and reshaping",
-      "State and facility keys",
-      "Multi-fact semantic model",
-      "DAX measures",
-      "Six Power BI report pages"
-    ],
-
-    metric: ["49", "explicit DAX measures across 6 report pages"],
-
-    notes: [
-      [
-        "Data integration",
-        "Integrates eight state-level healthcare subject areas, facility information and Census demographics. Reshapes a 213-column demographic export into a state-level dimension using unpivot, metric mapping, pivot and a state-code lookup."
-      ],
-      [
-        "Semantic model",
-        "Separates facility descriptors from facility quality measures using a shared staging query; links state-level subject tables to a common geographic dimension. The model contains 11 business data tables plus analytical helpers and automatic date tables."
-      ],
-      [
-        "Analytical measures",
-        "49 explicit DAX measures cover rating coverage, clinical outcome comparisons, infection benchmarks, readmissions, Medicare spending ratios and population-normalized hospital availability."
-      ],
-      [
-        "Report and reproducibility",
-        "Six pages cover executive overview, patient experience, safety and outcomes, care effectiveness, spending and efficiency, and regional demographics. GitHub includes PBIP/TMDL source, a PDF report, a model diagram and documentation of data sources, cleaning, modelling and DAX."
-      ]
-    ],
-
-    links: [
-      ["GitHub", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence"],
-      ["View report (PDF)", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence/blob/main/dashboard%20and%20modelling/Healthcare-Analytics-Report.pdf"],
-      ["Documentation", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence/tree/main/documentation"]
-    ]
-  },
-
-
-  // 02. YOLF
-  {
-    domain: "Research",
+    domain: "AI & Machine Learning",
     title: "YOLF: You Only Look Focused",
     status: "Released · v1.0.1 · Research software",
 
@@ -118,6 +70,53 @@ window.PROJECTS = [
       ["Documentation", "https://auraflaa.github.io/yolf/"],
       ["Benchmarks", "https://auraflaa.github.io/yolf/benchmarks/"],
       ["Docker Hub", "https://hub.docker.com/r/priyangshuxmukherjee/yolf"]
+    ]
+  },
+
+  // 02. DAV
+  {
+    domain: "Data Engineering & Analytics",
+    title: "US Healthcare Performance Intelligence (DAV)",
+    status: "Completed · Documented Power BI project",
+
+    text: "A multi-source healthcare analytics and business intelligence project integrating CMS hospital performance and US Census demographics in Power BI. Includes version-controlled semantic model definitions, Power Query transformations, DAX measures and six analytical report pages.",
+
+    tech: "Power BI · Power Query M · DAX · TMDL · PBIP · Data modelling · CMS · US Census ACS",
+
+    flow: [
+      "CMS + Census CSV inputs",
+      "Power Query cleaning and reshaping",
+      "State and facility keys",
+      "Multi-fact semantic model",
+      "DAX measures",
+      "Six Power BI report pages"
+    ],
+
+    metric: ["49", "explicit DAX measures across 6 report pages"],
+
+    notes: [
+      [
+        "Data integration",
+        "Integrates eight state-level healthcare subject areas, facility information and Census demographics. Reshapes a 213-column demographic export into a state-level dimension using unpivot, metric mapping, pivot and a state-code lookup."
+      ],
+      [
+        "Semantic model",
+        "Separates facility descriptors from facility quality measures using a shared staging query; links state-level subject tables to a common geographic dimension. The model contains 11 business data tables plus analytical helpers and automatic date tables."
+      ],
+      [
+        "Analytical measures",
+        "49 explicit DAX measures cover rating coverage, clinical outcome comparisons, infection benchmarks, readmissions, Medicare spending ratios and population-normalized hospital availability."
+      ],
+      [
+        "Report and reproducibility",
+        "Six pages cover executive overview, patient experience, safety and outcomes, care effectiveness, spending and efficiency, and regional demographics. GitHub includes PBIP/TMDL source, a PDF report, a model diagram and documentation of data sources, cleaning, modelling and DAX."
+      ]
+    ],
+
+    links: [
+      ["GitHub", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence"],
+      ["View report (PDF)", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence/blob/main/dashboard%20and%20modelling/Healthcare-Analytics-Report.pdf"],
+      ["Documentation", "https://github.com/ankithahathwar/US-Healthcare-Performance-Intelligence/tree/main/documentation"]
     ]
   },
 
@@ -666,3 +665,16 @@ swapProjects(
   "Shooting Error Analysis Using Deep Learning",
   "PDF Indexer: Hierarchical Document Structure Extraction"
 );
+
+// Move YOLF to AI & Machine Learning and feature it first
+const yolfIndex = window.PROJECTS.findIndex(
+  p => p.title === "YOLF: You Only Look Focused"
+);
+
+if (yolfIndex !== -1) {
+  const [yolf] = window.PROJECTS.splice(yolfIndex, 1);
+
+  yolf.domain = "AI & Machine Learning";
+
+  window.PROJECTS.unshift(yolf);
+}
