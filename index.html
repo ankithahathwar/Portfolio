@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Portfolio of Ankitha Hathwar: machine learning, deep learning and computer vision.">
   <title>Ankitha Hathwar</title>
+  <script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.removeAttribute("data-theme");}catch(e){}</script>
   <meta name="claude:viewport-fit-sides" content="cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500&display=swap">
@@ -971,7 +972,15 @@
     }
 
     .title {
-      font-size: clamp(2.2rem, 4.5vw, 3rem)
+      font-size: clamp(2.2rem, 4.5vw, 3rem);
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .title .saturn {
+      color: var(--sage);
+      opacity: .9
     }
 
     h4 {
@@ -1425,7 +1434,13 @@
       }
 
       .title {
-        font-size: 2.2rem
+        font-size: 2.2rem;
+        gap: 10px
+      }
+
+      .title .saturn {
+        width: 22px;
+        height: 16px
       }
 
       .metrics {
@@ -1478,7 +1493,14 @@
   <div id="theme-ring" aria-hidden="true"></div>
   <header>
     <div class="wrap">
-      <a class="brand" href="#home">Ankitha<svg class="saturn" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true"><path d="M3.2 13.8C2.4 12.2 6.8 9.2 12.8 7.2c5.9-2 11.1-2.2 12-.6" fill="none" stroke="currentColor" stroke-width="1.05" opacity=".45"/><circle cx="14" cy="10" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><path d="M24.8 6.6c.8 1.6-3.6 4.6-9.6 6.6-5.9 2-11.1 2.2-12 .6" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></a>
+      <a class="brand" href="#home">Ankitha<svg class="saturn" viewBox="0 0 28 20" width="22" height="16"
+          aria-hidden="true">
+          <path d="M3.2 13.8C2.4 12.2 6.8 9.2 12.8 7.2c5.9-2 11.1-2.2 12-.6" fill="none" stroke="currentColor"
+            stroke-width="1.05" opacity=".45" />
+          <circle cx="14" cy="10" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <path d="M24.8 6.6c.8 1.6-3.6 4.6-9.6 6.6-5.9 2-11.1 2.2-12 .6" fill="none" stroke="currentColor"
+            stroke-width="1.15" />
+        </svg></a>
       <nav aria-label="Sections" id="nav"></nav>
     </div>
   </header>
@@ -1567,9 +1589,25 @@
     const ext = (label, url) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
     const block = (title, inner, attrs = "") => `<div class="block" ${attrs}><h3>${title}</h3><div class="stack">${inner}</div></div>`;
     const SECTIONS = [["about", "About"], ["projects", "Projects"], ["experience", "Experience"], ["research", "Research"], ["contact", "Contact"]];
-    const titled = (id, body) => `<h2 class="title">${SECTIONS.find(([k]) => k === id)[1]}</h2>${body}`;
+    const SATURN = '<svg class="saturn" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><path d="M3.2 13.8C2.4 12.2 6.8 9.2 12.8 7.2c5.9-2 11.1-2.2 12-.6" fill="none" stroke="currentColor" stroke-width="1.05" opacity=".45"/><circle cx="14" cy="10" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><path d="M24.8 6.6c.8 1.6-3.6 4.6-9.6 6.6-5.9 2-11.1 2.2-12 .6" fill="none" stroke="currentColor" stroke-width="1.15"/></svg>';
+    const titled = (id, body) => `<h2 class="title">${SECTIONS.find(([k]) => k === id)[1]}${SATURN}</h2>${body}`;
     const PROJECTS = (window.PROJECTS || []).map(p => ({ links: [], tech: "", text: "", domain: "Other", ...p }));
-    const DOMAINS = [...new Set(PROJECTS.map(p => p.domain))];
+    const DOMAIN_ORDER = [
+      "AI & Machine Learning",
+      "Data Engineering & Analytics",
+      "Systems & Security",
+      "Research"
+    ];
+
+    const DOMAINS = [...new Set(PROJECTS.map(p => p.domain))]
+      .sort((a, b) => {
+        const rank = domain => {
+          const index = DOMAIN_ORDER.indexOf(domain);
+          return index === -1 ? DOMAIN_ORDER.length : index;
+        };
+
+        return rank(a) - rank(b);
+      });
     const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const TABS = [{ id: "all", label: "All Projects", count: PROJECTS.length }, ...DOMAINS.map(d => ({ id: slug(d), label: d, domain: d, count: PROJECTS.filter(p => p.domain === d).length }))];
     const project = (p, showDomain) => `<article class="p-item">
@@ -1608,35 +1646,35 @@
         block("Skills", `<div class="skills">${DATA.skills.map(([k, v]) => `<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>`)),
 
       research: titled("research", DATA.research.map(r => block("Ongoing", `<div><h4>${esc(r.title)}</h4><p class="meta">${esc(r.tech)}</p><p class="soft">${esc(r.text)}</p>
-    ${r.stars ? `<p class="meta">${esc(r.stars.caption)}</p>` : ""}</div>`)).join("")),
+      ${ r.stars ? `<p class="meta">${esc(r.stars.caption)}</p>` : ""}</div > `)).join("")),
 
       contact: titled("contact",
-        block("Say hello", `<div>
+        block("Say hello", `< div >
       <div class="contact-row"><span class="val" id="email">${esc(C.email)}</span><button class="btn" type="button" id="copy">Copy</button></div>
       <div class="contact-row">${ext(C.linkedin.replace(/^https:\/\/(www\.)?|\/$/g, ""), C.linkedin)}</div>
       <div class="contact-row">${ext(C.github.replace(/^https:\/\//, ""), C.github)}</div>
-      ${C.resume ? `<div class="contact-row">${ext("Résumé", C.resume)}</div>` : ""}</div>`))
+      ${ C.resume ? `<div class="contact-row">${ext("Résumé", C.resume)}</div>` : "" }</div > `))
     };
 
-    $("#nav").innerHTML = `<a href="#home">Home</a>` + SECTIONS.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
-    $("#main").innerHTML = `<div id="portfolio-view">
-  <section class="home" id="home">
-    <h1>${esc(DATA.name[0])} <em>${esc(DATA.name[1])}</em></h1>
-    <p class="line">${esc(DATA.line)}</p>
-    <svg id="staff" viewBox="0 0 640 220" role="group" aria-label="A constellation on a music staff. Each star plays a note."></svg>
-    <button class="btn" id="play" type="button" aria-pressed="false">▶ Play the sky</button>
-  </section>` + SECTIONS.map(([id]) => `<section class="sec" id="${id}">${views[id]}</section>`).join("") + `</div>
-  <section class="proj-page" id="projects-page" hidden aria-label="Projects">
-    <div class="proj-page-head">
-      <button class="back-btn" type="button" id="back-home">← Back to Portfolio</button>
-      <h2 class="title">Projects</h2>
-    </div>
-    <div class="tab-bar" role="tablist" aria-label="Project categories">${TABS.map(t =>
-      `<button class="tab" type="button" role="tab" data-tab="${esc(t.id)}" aria-selected="false">${esc(t.label)}</button>`
-    ).join("")}</div>
-    <div class="proj-stage" id="proj-stage"></div>
-  </section>`;
-    $("#footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(DATA.name.join(" "))} · Bengaluru</span><button class="top-link" type="button" id="top-btn">↑ Back to top</button>`;
+    $("#nav").innerHTML = `< a href = "#home" > Home</a > ` + SECTIONS.map(([id, label]) => ` < a href = "#${id}" > ${ label }</a > `).join("");
+    $("#main").innerHTML = `< div id = "portfolio-view" >
+      <section class="home" id="home">
+        <h1>${esc(DATA.name[0])} <em>${esc(DATA.name[1])}</em></h1>
+        <p class="line">${esc(DATA.line)}</p>
+        <svg id="staff" viewBox="0 0 640 220" role="group" aria-label="A constellation on a music staff. Each star plays a note."></svg>
+        <button class="btn" id="play" type="button" aria-pressed="false">▶ Play the sky</button>
+      </section>` + SECTIONS.map(([id]) => ` < section class="sec" id = "${id}" > ${ views[id] }</section > `).join("") + `</div >
+        <section class="proj-page" id="projects-page" hidden aria-label="Projects">
+          <div class="proj-page-head">
+            <button class="back-btn" type="button" id="back-home">← Back to Portfolio</button>
+            <h2 class="title">Projects${SATURN}</h2>
+          </div>
+          <div class="tab-bar" role="tablist" aria-label="Project categories">${TABS.map(t =>
+            `<button class="tab" type="button" role="tab" data-tab="${esc(t.id)}" aria-selected="false">${esc(t.label)}</button>`
+          ).join("")}</div>
+          <div class="proj-stage" id="proj-stage"></div>
+        </section>`;
+    $("#footer").innerHTML = `< span >© ${ new Date().getFullYear() } ${ esc(DATA.name.join(" ")) } · Bengaluru</span > <button class="top-link" type="button" id="top-btn">↑ Back to top</button>`;
 
     const portfolioView = $("#portfolio-view"), projectsPage = $("#projects-page"), projStage = $("#proj-stage");
     function renderProjectsTab(tabId) {
@@ -1644,8 +1682,8 @@
       $$("#projects-page .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab.id));
       const items = tab.id === "all" ? PROJECTS : PROJECTS.filter(p => p.domain === tab.domain);
       projStage.innerHTML = items.length
-        ? `<div class="proj-list">${items.map(p => project(p, tab.id === "all")).join("")}</div>`
-        : `<p class="soft">Projects could not load. Check projects.js for a missing comma, quote or bracket.</p>`;
+        ? `< div class="proj-list" > ${ items.map(p => project(p, tab.id === "all")).join("") }</div > `
+        : `< p class="soft" > Projects could not load.Check projects.js for a missing comma, quote or bracket.</p > `;
       projStage.style.animation = "none"; projStage.offsetHeight; projStage.style.animation = "";
     }
     function openProjectsPage(tabId, push = true) {
@@ -1653,7 +1691,7 @@
       portfolioView.hidden = true;
       projectsPage.hidden = false;
       renderProjectsTab(tab.id);
-      if (push) history.pushState(null, "", `#projects/${tab.id}`);
+      if (push) history.pushState(null, "", `#projects / ${ tab.id } `);
       scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
       $$("#nav a").forEach(a => a.hash === "#projects" ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     }
@@ -1665,7 +1703,7 @@
     $$("[data-open-tab]").forEach(b => b.addEventListener("click", () => openProjectsPage(b.dataset.openTab)));
     $$("#projects-page .tab").forEach(b => b.addEventListener("click", () => {
       const id = b.dataset.tab;
-      history.replaceState(null, "", `#projects/${id}`);
+      history.replaceState(null, "", `#projects / ${ id } `);
       renderProjectsTab(id);
     }));
     const SECTION_IDS = ["home", ...SECTIONS.map(([id]) => id)];
@@ -1784,13 +1822,13 @@
     const el = (tag, attrs = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
     const points = MELODY.map((name, i) => ({ name, x: 30 + i * 58, y: 180 - SCALE[name][0] * 14, f: SCALE[name][1] }));
     [0, 1, 2, 3, 4].forEach(i => staff.append(el("line", { class: "stave", x1: 0, x2: 640, y1: 68 + i * 28, y2: 68 + i * 28 })));
-    staff.append(el("polyline", { class: "link-line", points: points.map(p => `${p.x},${p.y}`).join(" ") }));
+    staff.append(el("polyline", { class: "link-line", points: points.map(p => `${ p.x },${ p.y } `).join(" ") }));
     const box = el("g", { class: "box", "aria-hidden": "true" });
     const boxPath = el("path", { d: "M-17-9V-17H-9M9-17H17V-9M17 9V17H9M-9 17H-17V9" });
     const boxText = el("text", { x: -17, y: -23 });
     box.append(boxPath, boxText);
     const nodes = points.map((p, i) => {
-      const g = el("g", { class: "star", tabindex: 0, role: "button", "aria-label": `Play note ${p.name}`, transform: `translate(${p.x} ${p.y})` });
+      const g = el("g", { class: "star", tabindex: 0, role: "button", "aria-label": `Play note ${ p.name } `, transform: `translate(${ p.x } ${ p.y })` });
       const r = 3 + (i * 7 % 4) * .7;
       g.append(el("circle", { class: "hit", r: 20 }), el("circle", { class: "halo", r: r * 3 }), el("circle", { class: "dot", r }));
       g.addEventListener("click", () => light(i, true));
@@ -1799,12 +1837,14 @@
     });
     staff.append(box);
 
-    let audio, timers = [], isLight = true;
+    let audio, timers = [], isLight = document.documentElement.getAttribute("data-theme") === "light";
     const playLabel = () => isLight ? "▶ Play the sky" : "◀ Rewind the sky";
+    $("#play").textContent = playLabel();
     function setTheme(light) {
       isLight = light;
       if (light) document.documentElement.setAttribute("data-theme", "light");
       else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("portfolio-theme", light ? "light" : "dark"); } catch (e) {}
       const b = $("#play");
       if (b && !timers.length) { b.textContent = playLabel(); b.setAttribute("aria-pressed", "false"); }
     }
@@ -1825,17 +1865,17 @@
       const ringHost = $("#theme-ring");
       const ring = document.createElement("div");
       ring.className = "burst-ring";
-      ring.style.cssText = `left:${x}px;top:${y}px;width:${endR * 2}px;height:${endR * 2}px;`;
+      ring.style.cssText = `left:${ x } px; top:${ y } px; width:${ endR * 2 } px; height:${ endR * 2 } px; `;
       const pop = document.createElement("div");
       pop.className = "burst-pop";
-      pop.style.cssText = `left:${x}px;top:${y}px;`;
+      pop.style.cssText = `left:${ x } px; top:${ y } px; `;
       ringHost.append(ring, pop);
 
       const ease = "cubic-bezier(.16, 1, .3, 1)";
       const vt = document.startViewTransition(() => setTheme(light));
       vt.ready.then(() => {
         document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+          { clipPath: [`circle(0px at ${ x }px ${ y }px)`, `circle(${ endR }px at ${ x }px ${ y }px)`] },
           { duration: 1050, easing: ease, pseudoElement: "::view-transition-new(root)" }
         );
         ring.animate(
@@ -1869,7 +1909,7 @@
     }
     function mark(i) {
       nodes.forEach((n, j) => n.classList.toggle("on", i === j));
-      box.setAttribute("transform", `translate(${points[i].x} ${points[i].y})`); boxText.textContent = points[i].name;
+      box.setAttribute("transform", `translate(${ points[i].x } ${ points[i].y })`); boxText.textContent = points[i].name;
     }
     function light(i, solo) { if (solo) stop(); mark(i); tone(points[i].f); }
     function stop() {
@@ -1943,7 +1983,7 @@
         const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
         if (starScroll) {
           starScroll.style.opacity = document.documentElement.scrollHeight > innerHeight + 40 ? "0.9" : "0";
-          starScroll.style.setProperty("--scroll-y", `${progress * starScroll.clientHeight}px`);
+          starScroll.style.setProperty("--scroll-y", `${ progress * starScroll.clientHeight } px`);
         }
         $$("#nav a").forEach(a => a.hash === "#projects" ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
         return;
@@ -1951,7 +1991,7 @@
       const progress = activeIdx / Math.max(1, SECTION_IDS.length - 1);
       if (starScroll) {
         starScroll.style.opacity = "0.9";
-        starScroll.style.setProperty("--scroll-y", `${progress * starScroll.clientHeight}px`);
+        starScroll.style.setProperty("--scroll-y", `${ progress * starScroll.clientHeight } px`);
       }
       const current = SECTION_IDS[activeIdx] || "home";
       $$("#nav a").forEach(a => a.hash === "#" + current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
@@ -2086,11 +2126,11 @@
 
     // Replace the old benchmark.
     benchmark.innerHTML = `
-    <div style="margin-bottom: 12px;">
+    < div style = "margin-bottom: 12px;" >
       <strong style="font-size: 1.5em; font-weight: 500;">
         5 Domains · 5 Architectures
       </strong>
-    </div>
+    </div >
 
     <div style="margin-bottom: 12px;">
       Leading performance across evaluated fixed-input
