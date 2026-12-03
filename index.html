@@ -1760,8 +1760,13 @@
       navigator.clipboard ? navigator.clipboard.writeText(C.email).then(() => done("Copied"), fallback) : fallback();
     });
     $("#top-btn").addEventListener("click", () => {
-      if (!projectsPage.hidden) scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
-      else activeSec()?.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
+      if (!projectsPage.hidden) {
+        scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
+        return;
+      }
+      const sec = activeSec();
+      if (sec && sec.scrollTop > 80) sec.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
+      else showSection("home");
     });
     document.querySelectorAll('a[href="#home"]').forEach(a => a.addEventListener("click", e => {
       e.preventDefault();
@@ -1941,7 +1946,12 @@
       const sec = activeSec();
       const sTop = projectsPage.hidden ? (sec?.scrollTop || 0) : scrollY;
       hdr.classList.toggle("scrolled", sTop > 12);
-      if (topBtn) topBtn.classList.toggle("show", sTop > 80);
+      if (topBtn) {
+        const showTop = projectsPage.hidden
+          ? (sTop > 80 || activeIdx === SECTION_IDS.length - 1)
+          : (sTop > 80);
+        topBtn.classList.toggle("show", showTop);
+      }
       if (!projectsPage.hidden) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
         const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
