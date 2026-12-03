@@ -1646,24 +1646,24 @@
         block("Skills", `<div class="skills">${DATA.skills.map(([k, v]) => `<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>`)),
 
       research: titled("research", DATA.research.map(r => block("Ongoing", `<div><h4>${esc(r.title)}</h4><p class="meta">${esc(r.tech)}</p><p class="soft">${esc(r.text)}</p>
-      ${ r.stars ? `<p class="meta">${esc(r.stars.caption)}</p>` : ""}</div > `)).join("")),
+      ${r.stars ? `<p class="meta">${esc(r.stars.caption)}</p>` : ""}</div>`)).join("")),
 
       contact: titled("contact",
-        block("Say hello", `< div >
+        block("Say hello", `<div>
       <div class="contact-row"><span class="val" id="email">${esc(C.email)}</span><button class="btn" type="button" id="copy">Copy</button></div>
       <div class="contact-row">${ext(C.linkedin.replace(/^https:\/\/(www\.)?|\/$/g, ""), C.linkedin)}</div>
       <div class="contact-row">${ext(C.github.replace(/^https:\/\//, ""), C.github)}</div>
-      ${ C.resume ? `<div class="contact-row">${ext("Résumé", C.resume)}</div>` : "" }</div > `))
+      ${C.resume ? `<div class="contact-row">${ext("Résumé", C.resume)}</div>` : ""}</div>`))
     };
 
-    $("#nav").innerHTML = `< a href = "#home" > Home</a > ` + SECTIONS.map(([id, label]) => ` < a href = "#${id}" > ${ label }</a > `).join("");
-    $("#main").innerHTML = `< div id = "portfolio-view" >
+    $("#nav").innerHTML = `<a href="#home">Home</a>` + SECTIONS.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+    $("#main").innerHTML = `<div id="portfolio-view">
       <section class="home" id="home">
         <h1>${esc(DATA.name[0])} <em>${esc(DATA.name[1])}</em></h1>
         <p class="line">${esc(DATA.line)}</p>
         <svg id="staff" viewBox="0 0 640 220" role="group" aria-label="A constellation on a music staff. Each star plays a note."></svg>
         <button class="btn" id="play" type="button" aria-pressed="false">▶ Play the sky</button>
-      </section>` + SECTIONS.map(([id]) => ` < section class="sec" id = "${id}" > ${ views[id] }</section > `).join("") + `</div >
+      </section>` + SECTIONS.map(([id]) => `<section class="sec" id="${id}">${views[id]}</section>`).join("") + `</div>
         <section class="proj-page" id="projects-page" hidden aria-label="Projects">
           <div class="proj-page-head">
             <button class="back-btn" type="button" id="back-home">← Back to Portfolio</button>
@@ -1674,7 +1674,7 @@
           ).join("")}</div>
           <div class="proj-stage" id="proj-stage"></div>
         </section>`;
-    $("#footer").innerHTML = `< span >© ${ new Date().getFullYear() } ${ esc(DATA.name.join(" ")) } · Bengaluru</span > <button class="top-link" type="button" id="top-btn">↑ Back to top</button>`;
+    $("#footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(DATA.name.join(" "))} · Bengaluru</span><button class="top-link" type="button" id="top-btn">↑ Back to top</button>`;
 
     const portfolioView = $("#portfolio-view"), projectsPage = $("#projects-page"), projStage = $("#proj-stage");
     function renderProjectsTab(tabId) {
@@ -1682,8 +1682,8 @@
       $$("#projects-page .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab.id));
       const items = tab.id === "all" ? PROJECTS : PROJECTS.filter(p => p.domain === tab.domain);
       projStage.innerHTML = items.length
-        ? `< div class="proj-list" > ${ items.map(p => project(p, tab.id === "all")).join("") }</div > `
-        : `< p class="soft" > Projects could not load.Check projects.js for a missing comma, quote or bracket.</p > `;
+        ? `<div class="proj-list">${items.map(p => project(p, tab.id === "all")).join("")}</div>`
+        : `<p class="soft">Projects could not load. Check projects.js for a missing comma, quote or bracket.</p>`;
       projStage.style.animation = "none"; projStage.offsetHeight; projStage.style.animation = "";
     }
     function openProjectsPage(tabId, push = true) {
@@ -2126,11 +2126,11 @@
 
     // Replace the old benchmark.
     benchmark.innerHTML = `
-    < div style = "margin-bottom: 12px;" >
+    <div style="margin-bottom: 12px;">
       <strong style="font-size: 1.5em; font-weight: 500;">
         5 Domains · 5 Architectures
       </strong>
-    </div >
+    </div>
 
     <div style="margin-bottom: 12px;">
       Leading performance across evaluated fixed-input
