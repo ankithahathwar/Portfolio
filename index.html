@@ -187,6 +187,55 @@
       #star-scroll {
         display: none
       }
+      .glint.hide-sm {
+        display: none
+      }
+    }
+
+    #sky-glints {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0
+    }
+
+    .glint {
+      position: absolute;
+      color: var(--sage);
+      opacity: var(--o, .22);
+      animation: glintPulse var(--d, 7s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+      transition: color .85s ease
+    }
+
+    .glint.moss {
+      color: var(--moss)
+    }
+
+    .glint.soft {
+      color: var(--muted)
+    }
+
+    .glint path {
+      fill: currentColor
+    }
+
+    .glint.outline path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.2
+    }
+
+    @keyframes glintPulse {
+      0%, 100% {
+        opacity: var(--o, .22);
+        transform: scale(1)
+      }
+      50% {
+        opacity: calc(var(--o, .22) * .45);
+        transform: scale(.88)
+      }
     }
 
     a {
@@ -1479,6 +1528,17 @@
 <body>
 
   <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="sky-glints" aria-hidden="true">
+    <svg class="glint" style="left:6%;top:16%;width:16px;--o:.32;--d:6.5s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint soft outline hide-sm" style="left:11%;top:36%;width:12px;--o:.22;--d:8s;--dl:-2s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint moss" style="left:4%;top:68%;width:18px;--o:.26;--d:7.5s;--dl:-4s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint soft" style="left:14%;top:84%;width:10px;--o:.16;--d:9s;--dl:-1s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint outline" style="right:10%;top:14%;width:14px;--o:.28;--d:7s;--dl:-3s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint moss hide-sm" style="right:6%;top:38%;width:11px;--o:.18;--d:8.5s;--dl:-5s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint" style="right:8%;top:74%;width:19px;--o:.30;--d:6.8s;--dl:-2.5s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint soft outline hide-sm" style="right:15%;top:86%;width:12px;--o:.15;--d:9.5s;--dl:-4.5s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+    <svg class="glint soft hide-sm" style="left:82%;top:22%;width:10px;--o:.14;--d:10s;--dl:-6s" viewBox="-13 -13 26 26"><path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>
+  </div>
   <div id="star-scroll" aria-hidden="true">
     <div class="track"></div><svg class="thumb" viewBox="-13 -13 26 26">
       <path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z" />
