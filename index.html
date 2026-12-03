@@ -117,14 +117,6 @@
       transition: background-color .85s ease, color .85s ease
     }
 
-    #sky {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none
-    }
-
     #star-scroll {
       position: fixed;
       right: 8px;
@@ -755,7 +747,7 @@
     }
 
     .path li::before {
-      content: "✦";
+      content: "•";
       position: absolute;
       left: 0;
       top: -3px;
@@ -1478,7 +1470,6 @@
 
 <body>
 
-  <canvas id="sky" aria-hidden="true"></canvas>
   <div id="star-scroll" aria-hidden="true">
     <div class="track"></div><svg class="thumb" viewBox="-13 -13 26 26">
       <path d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z" />
@@ -1617,7 +1608,7 @@
         block("Skills", `<div class="skills">${DATA.skills.map(([k, v]) => `<div><span class="label">${esc(k)}</span><p>${esc(v)}</p></div>`).join("")}</div>`)),
 
       research: titled("research", DATA.research.map(r => block("Ongoing", `<div><h4>${esc(r.title)}</h4><p class="meta">${esc(r.tech)}</p><p class="soft">${esc(r.text)}</p>
-    ${r.stars ? `<div class="constel" aria-hidden="true">${Array.from({ length: r.stars.total }, (_, i) => `<svg viewBox="-13 -13 26 26"><path class="${i < r.stars.first ? "first" : ""}" d="M0-11Q1.5-1.5 11 0Q1.5 1.5 0 11Q-1.5 1.5-11 0Q-1.5-1.5 0-11Z"/></svg>`).join("")}</div><p class="meta">${esc(r.stars.caption)}</p>` : ""}</div>`)).join("")),
+    ${r.stars ? `<p class="meta">${esc(r.stars.caption)}</p>` : ""}</div>`)).join("")),
 
       contact: titled("contact",
         block("Say hello", `<div>
@@ -1814,7 +1805,6 @@
       isLight = light;
       if (light) document.documentElement.setAttribute("data-theme", "light");
       else document.documentElement.removeAttribute("data-theme");
-      paint(performance.now());
       const b = $("#play");
       if (b && !timers.length) { b.textContent = playLabel(); b.setAttribute("aria-pressed", "false"); }
     }
@@ -1899,24 +1889,7 @@
     });
     mark(7);
 
-    /* ---- Background stars, seeded so the sky is the same on each visit ---- */
-    const sky = $("#sky"), ctx = sky.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
-    let stars = [];
-    function seedSky() {
-      const d = devicePixelRatio || 1, w = sky.clientWidth, h = sky.clientHeight;
-      sky.width = w * d; sky.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      let s = 42; const rand = () => (s = s * 16807 % 2147483647) / 2147483647;
-      stars = Array.from({ length: Math.round(w * h / 11000) }, () => ({ x: rand() * w, y: rand() * h, r: .3 + rand() ** 3 * 1.3, a: .12 + rand() * .45, p: rand() * 6.28 }));
-      paint(0);
-    }
-    function paint(t) {
-      ctx.clearRect(0, 0, sky.clientWidth, sky.clientHeight);
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--star").trim() || "#C8D6BD";
-      stars.forEach(s => { ctx.globalAlpha = still.matches ? s.a : s.a * (.75 + .25 * Math.sin(t / 1400 + s.p)); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); });
-    }
-    let last = 0;
-    (function loop(t = 0) { if (!still.matches && t - last > 80) { paint(t); last = t; } requestAnimationFrame(loop); })();
-    addEventListener("resize", seedSky); seedSky();
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
     /* highlight the section being read, sync header height, and honour a direct link such as #research */
     const hdr = $("header"), ftr = $("footer");
     const syncHeader = () => {
