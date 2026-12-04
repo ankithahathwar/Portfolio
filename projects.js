@@ -333,33 +333,51 @@ window.PROJECTS = [
 
 
   // 08. AI Concierge
+  // 08. Agent Boutique
   {
     domain: "AI & Machine Learning",
-    title: "AI Concierge and E-Commerce RAG Engine",
-    status: "In progress",
+    title: "Agent Boutique: Agentic AI & E-Commerce RAG Platform",
+    status: "Full-stack prototype",
 
-    text: "A retrieval-augmented e-commerce assistant over a 160-product catalogue, with query routing to control retrieval and automated evaluation of generated answers.",
+    text: "A full-stack agentic e-commerce platform combining LLM function calling, semantic product retrieval and conversational garment customization. Integrates a React storefront with a FastAPI backend, multi-model inference fallback and persistent order management.",
 
-    tech: "Python · FastAPI · Llama 3.1 · Gemini embeddings · PostgreSQL/pgvector · Docker · LLM-as-a-judge",
+    tech: "Python · FastAPI · React · Vite · Groq · Qwen · GPT-OSS · Gemini Embedding 2 · PostgreSQL/pgvector · Docker · LLM-as-a-judge",
 
     flow: [
-      "Customer query",
-      "Context-aware routing",
-      "Vector retrieval",
-      "Llama generation",
-      "Response evaluation"
+      "Customer query and session context",
+      "LLM reasoning and tool calling",
+      "Semantic retrieval / SQL fallback",
+      "Context-grounded LLM response",
+      "Interactive frontend actions",
+      "Product customization and order persistence"
     ],
 
-    metric: ["95.45%", "reported accuracy across 22 scenarios"],
+    metric: ["22", "scenarios in the API-level evaluation suite"],
 
     notes: [
       [
-        "Retrieval architecture",
-        "Embedded catalogue content for semantic retrieval using pgvector and used a routing layer (Context Safety Net) to reduce semantic drift."
+        "Agentic architecture",
+        "Uses native LLM function calling and a bounded iterative tool-execution loop to dynamically retrieve catalog information. Maintains multi-turn session memory and incorporates prompt-based scope guardrails and ambiguity clarification."
       ],
       [
-        "Evaluation",
-        "Built an automated LLM-as-a-judge evaluation workflow informed by RAGAS principles; reported 95.45% accuracy across 22 test scenarios. This is a scenario-level evaluation, not general-purpose model accuracy."
+        "Retrieval and data infrastructure",
+        "Generates 3,072-dimensional Gemini embeddings for product and fabric content, combining pgvector cosine-distance search with SQL metadata filtering and keyword-search fallback. Includes catalog ingestion, embedding generation and missing-embedding synchronization pipelines."
+      ],
+      [
+        "Inference reliability",
+        "Implements automatic model switching across three Groq-hosted Qwen and GPT-OSS models to handle API rate limits and recoverable inference errors."
+      ],
+      [
+        "Agent-driven frontend integration",
+        "Translates LLM-generated links into interactive React state changes, enabling product previews, garment selection, fabric and lining customization, and cart management through a conversational interface."
+      ],
+      [
+        "Backend and deployment",
+        "Implements FastAPI REST endpoints for catalog retrieval, conversational interactions and order submission. Persists product configurations and order records in PostgreSQL, with Docker Compose for containerization and Vercel and Render deployment configurations."
+      ],
+      [
+        "AI evaluation",
+        "Implements an automated 22-scenario evaluation framework targeting the deployed conversational API. Combines catalog validation and LLM-as-a-judge scoring to assess retrieval performance, groundedness, answer relevance, ambiguity clarification and off-topic query refusal."
       ]
     ],
 
@@ -368,7 +386,6 @@ window.PROJECTS = [
       ["Demo", "https://agents-for-e-business.vercel.app?_vercel_share=Px06XqBZJP3voyAorKNH6IA00c5BJ8g8"]
     ]
   },
-
 
   // 09. Shot Placement Detection
   {
